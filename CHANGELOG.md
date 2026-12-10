@@ -22,7 +22,7 @@ Notable changes to the starter kit. The format follows [Keep a Changelog](https:
 - Unit and component tests (Vitest, React Testing Library), end-to-end tests (Playwright) with a mock backend, and coverage thresholds.
 - Pre-commit hook (husky, lint-staged), `npm audit` in CI, Dependabot.
 - Security headers, error and 404 pages.
-- `AGENTS.md` with project rules for AI coding agents, plus Next.js's managed docs block; `CLAUDE.md` imports it.
+- `AGENTS.md` with project rules for AI coding agents, plus Next.js's managed docs and upgrade-reminder blocks (written by `next dev`); `CLAUDE.md` imports it.
 - `LICENSE` (MIT), `CONTRIBUTING.md`, pull request template, and guides for every area in `docs/`.
 - Environment variables are checked when the server starts (`utils/validate-env.ts`, called from `register()` in `instrumentation.ts`); a malformed `API_URL` or key stops the server with a list of problems. A missing `API_URL` only logs a warning, so the UI can be built and deployed before the API exists.
 - Logout revokes the token on the API (`AuthService.logout`, `AUTH_LOGOUT`) before deleting the cookies. Set `AUTH_LOGOUT` to `null` if your API has no logout endpoint.
@@ -34,7 +34,7 @@ Notable changes to the starter kit. The format follows [Keep a Changelog](https:
 
 ### Changed
 
-- Dependencies updated to their latest versions, including Next.js 16.4.6, Stylelint 18 and `@testing-library/jest-dom` 8. TypeScript stays on 6.0 until `typescript-eslint` supports TypeScript 7; Dependabot skips its major updates until then.
+- Dependencies updated to their latest versions, including Next.js 16.5.1, Stylelint 18.2 and `@testing-library/jest-dom` 8. TypeScript stays on 6.0 until `typescript-eslint` supports TypeScript 7; Dependabot skips its major updates until then. The `minimatch` override now requires 11.0.12 or later, which fixes the current `npm audit` advisories.
 - Convention: one component per file, and views organised by route (`views/<route>/index.tsx` with `sections/` and view-only `components/`; shared UI in `components/`). `npm run make:module` now creates `views/<name>/index.tsx`. See `AGENTS.md` and `docs/project-structure.md`.
 - **Breaking:** the API layer is server-only. `executeServerRequest` is no longer a server action; client components call your own server actions, which call the services.
 - **Breaking:** `handleRequest` always throws `ApiError` (with `status`, `message`, `errors`). The third `mode` argument is removed: catch `ApiError` instead of using `'raw'`.
